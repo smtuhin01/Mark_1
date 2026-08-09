@@ -1,0 +1,17 @@
+# Secret API keys
+.env
+
+# Node.js packages
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# macOS files
+.DS_Store
+
+# Optional local environment files
+.env.local
+.env.development.local
+.env.production.local

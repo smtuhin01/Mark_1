@@ -1,0 +1,24 @@
+{
+  "name": "mark-1-ai-robot",
+  "version": "1.0.0",
+  "description": "MARK 1 - AI Robot Assistant",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "ai",
+    "robot",
+    "voice-assistant",
+    "mark-1"
+  ],
+  "author": "S M Tuhin",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0"
+  }
+}
