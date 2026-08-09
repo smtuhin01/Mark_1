@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>MARK 1 - AI Robot Assistant</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="robot-app">
+
+    <div class="top-bar">
+      <div class="logo">
+        MARK <span>1</span>
+      </div>
+
+      <div id="statusDot" class="status-dot"></div>
+    </div>
+
+
+    <!-- ROBOT FACE -->
+    <section id="robotFace" class="robot-face normal">
+
+      <div class="face-glow"></div>
+
+      <div class="eyes-container">
+
+        <div class="eye eye-left">
+          <div class="eye-shape"></div>
+        </div>
+
+        <div class="eye eye-right">
+          <div class="eye-shape"></div>
+        </div>
+
+      </div>
+
+      <div id="emotionLabel" class="emotion-label">
+        NORMAL
+      </div>
+
+    </section>
+
+
+    <!-- VOICE CONTROL -->
+    <section class="voice-section">
+
+      <button id="micButton" class="mic-button">
+
+        <span class="mic-icon">
+          🎙️
+        </span>
+
+      </button>
+
+      <p id="voiceStatus">
+        Tap the microphone and talk to MARK 1
+      </p>
+
+    </section>
+
+
+    <!-- SMALL CONTROLS -->
+    <section class="controls">
+
+      <button onclick="setEmotion('happy')">
+        Happy
+      </button>
+
+      <button onclick="setEmotion('thinking')">
+        Think
+      </button>
+
+      <button onclick="setEmotion('sleepy')">
+        Sleep
+      </button>
+
+      <button onclick="setEmotion('normal')">
+        Reset
+      </button>
+
+    </section>
+
+
+    <div class="tap-help">
+
+      <span>2 taps = 😡 Angry</span>
+      <span>3 taps = 😄 Happy</span>
+      <span>4 taps = 🥰 Cozy</span>
+
+    </div>
+
+  </main>
+
+
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,705 @@
+/* ============================= */
+/*          GLOBAL STYLE         */
+/* ============================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #0d1c2b,
+      #03070c 65%
+    );
+
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow-x: hidden;
+}
+
+
+/* ============================= */
+/*          MAIN APP             */
+/* ============================= */
+
+.robot-app {
+  width: min(100%, 850px);
+  min-height: 100vh;
+
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* ============================= */
+/*           TOP BAR             */
+/* ============================= */
+
+.top-bar {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 4px;
+  font-size: 20px;
+}
+
+.logo span {
+  color: #00aaff;
+}
+
+.status-dot {
+  width: 11px;
+  height: 11px;
+
+  border-radius: 50%;
+
+  background: #00aaff;
+
+  box-shadow:
+    0 0 10px #00aaff,
+    0 0 20px #00aaff;
+}
+
+
+/* ============================= */
+/*          ROBOT FACE           */
+/* ============================= */
+
+.robot-face {
+  position: relative;
+
+  width: min(90vw, 700px);
+  height: min(55vw, 410px);
+
+  min-height: 280px;
+
+  border-radius: 40px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #131c25,
+      #060a0f
+    );
+
+  border: 1px solid #233344;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  user-select: none;
+  -webkit-user-select: none;
+
+  touch-action: manipulation;
+
+  box-shadow:
+    inset 0 0 70px rgba(0, 170, 255, 0.05),
+    0 30px 80px rgba(0, 0, 0, 0.5);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* ============================= */
+/*         FACE GLOW             */
+/* ============================= */
+
+.face-glow {
+  position: absolute;
+
+  width: 65%;
+  height: 65%;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(0, 170, 255, 0.12),
+      transparent 70%
+    );
+
+  filter: blur(25px);
+
+  pointer-events: none;
+}
+
+
+/* ============================= */
+/*            EYES               */
+/* ============================= */
+
+.eyes-container {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(35px, 10vw, 100px);
+
+  width: 100%;
+
+  z-index: 2;
+}
+
+.eye {
+  width: clamp(100px, 25vw, 185px);
+  height: clamp(65px, 12vw, 100px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 0.25s ease,
+    height 0.25s ease;
+}
+
+
+/*
+
+CRITICAL:
+
+The visible eye itself is one single
+solid colored shape.
+
+No pupil.
+No reflection.
+No white highlight.
+
+*/
+
+.eye-shape {
+  width: 100%;
+  height: 100%;
+
+  background: #009dff;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 0 12px #009dff,
+    0 0 28px rgba(0, 157, 255, 0.85),
+    0 0 50px rgba(0, 157, 255, 0.45);
+
+  transition:
+    all 0.25s ease;
+
+  transform-origin: center;
+}
+
+
+/* ============================= */
+/*          BLINKING             */
+/* ============================= */
+
+.robot-face.blink .eye-shape {
+  transform: scaleY(0.08);
+}
+
+
+/* ============================= */
+/*          NORMAL               */
+/* ============================= */
+
+.robot-face.normal .eye-shape {
+  background: #009dff;
+
+  border-radius: 10px;
+
+  transform: scale(1);
+}
+
+
+/* ============================= */
+/*           HAPPY               */
+/* ============================= */
+
+.robot-face.happy .eye-shape {
+  background: #009dff;
+
+  height: 65%;
+
+  border-radius:
+    8px 8px 35px 35px;
+
+  transform:
+    translateY(5px)
+    rotate(0deg);
+}
+
+.robot-face.happy {
+  transform: scale(1.01);
+}
+
+
+/* ============================= */
+/*          EXCITED              */
+/* ============================= */
+
+.robot-face.excited .eye-shape {
+  background: #009dff;
+
+  transform:
+    scaleX(1.12)
+    scaleY(1.08);
+}
+
+
+/* ============================= */
+/*          CURIOUS              */
+/* ============================= */
+
+.robot-face.curious .eye-left .eye-shape {
+  transform:
+    translateY(-8px)
+    scaleY(0.85);
+}
+
+.robot-face.curious .eye-right .eye-shape {
+  transform:
+    translateY(6px)
+    scaleY(1.05);
+}
+
+
+/* ============================= */
+/*             SAD               */
+/* ============================= */
+
+.robot-face.sad .eye-left .eye-shape {
+  transform:
+    rotate(8deg)
+    scaleY(0.75);
+}
+
+.robot-face.sad .eye-right .eye-shape {
+  transform:
+    rotate(-8deg)
+    scaleY(0.75);
+}
+
+
+/* ============================= */
+/*           SLEEPY              */
+/* ============================= */
+
+.robot-face.sleepy .eye-shape {
+  transform:
+    scaleY(0.28);
+
+  border-radius: 6px;
+}
+
+
+/* ============================= */
+/*         SURPRISED             */
+/* ============================= */
+
+.robot-face.surprised .eye-shape {
+  transform:
+    scaleX(1.15)
+    scaleY(1.28);
+}
+
+
+/* ============================= */
+/*          CONFUSED             */
+/* ============================= */
+
+.robot-face.confused .eye-left .eye-shape {
+  transform:
+    rotate(-8deg)
+    scaleY(0.75);
+}
+
+.robot-face.confused .eye-right .eye-shape {
+  transform:
+    rotate(8deg)
+    scaleY(1.05);
+}
+
+
+/* ============================= */
+/*          THINKING             */
+/* ============================= */
+
+.robot-face.thinking .eye-left .eye-shape {
+  transform:
+    translateX(12px)
+    scaleY(0.75);
+}
+
+.robot-face.thinking .eye-right .eye-shape {
+  transform:
+    translateX(12px)
+    scaleY(0.75);
+}
+
+
+/* ============================= */
+/*           SCARED              */
+/* ============================= */
+
+.robot-face.scared .eye-shape {
+  transform:
+    scaleX(1.08)
+    scaleY(1.18);
+}
+
+
+/* ============================= */
+/*            COZY               */
+/* ============================= */
+
+.robot-face.cozy .eye-shape {
+  transform:
+    scaleY(0.55)
+    scaleX(0.95);
+
+  border-radius:
+    10px 10px 30px 30px;
+}
+
+
+/* ============================= */
+/*          PLAYFUL              */
+/* ============================= */
+
+.robot-face.playful .eye-left .eye-shape {
+  transform:
+    rotate(-7deg)
+    scaleY(0.75);
+}
+
+.robot-face.playful .eye-right .eye-shape {
+  transform:
+    rotate(7deg)
+    scaleY(0.9);
+}
+
+
+/* ============================= */
+/*          IRRITATED            */
+/* ============================= */
+
+.robot-face.irritated .eye-left .eye-shape {
+  transform:
+    rotate(-7deg)
+    scaleY(0.55);
+}
+
+.robot-face.irritated .eye-right .eye-shape {
+  transform:
+    rotate(7deg)
+    scaleY(0.55);
+}
+
+
+/* ============================= */
+/*            ANGRY              */
+/* ============================= */
+
+.robot-face.angry .eye-shape,
+.robot-face.very-angry .eye-shape {
+  background: #ff1c1c;
+
+  box-shadow:
+    0 0 12px #ff1c1c,
+    0 0 28px rgba(255, 28, 28, 0.85),
+    0 0 55px rgba(255, 0, 0, 0.55);
+}
+
+.robot-face.angry .eye-left .eye-shape {
+  transform:
+    rotate(-13deg)
+    scaleY(0.62);
+}
+
+.robot-face.angry .eye-right .eye-shape {
+  transform:
+    rotate(13deg)
+    scaleY(0.62);
+}
+
+
+/* ============================= */
+/*        VERY ANGRY             */
+/* ============================= */
+
+.robot-face.very-angry .eye-left .eye-shape {
+  transform:
+    rotate(-18deg)
+    scaleX(1.05)
+    scaleY(0.48);
+}
+
+.robot-face.very-angry .eye-right .eye-shape {
+  transform:
+    rotate(18deg)
+    scaleX(1.05)
+    scaleY(0.48);
+}
+
+.robot-face.very-angry {
+  animation:
+    angryShake 0.15s ease
+    4;
+}
+
+@keyframes angryShake {
+
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+
+  75% {
+    transform: translateX(-4px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+
+/* ============================= */
+/*          EMOTION LABEL        */
+/* ============================= */
+
+.emotion-label {
+  position: absolute;
+
+  bottom: 25px;
+
+  color: #647586;
+
+  font-size: 11px;
+
+  letter-spacing: 4px;
+}
+
+
+/* ============================= */
+/*        VOICE SECTION          */
+/* ============================= */
+
+.voice-section {
+  margin-top: 35px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 15px;
+}
+
+.mic-button {
+  width: 78px;
+  height: 78px;
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  background:
+    linear-gradient(
+      145deg,
+      #009dff,
+      #0065ff
+    );
+
+  color: white;
+
+  box-shadow:
+    0 0 25px
+    rgba(0, 157, 255, 0.45);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mic-button:hover {
+  transform: scale(1.06);
+}
+
+.mic-button:active {
+  transform: scale(0.92);
+}
+
+.mic-button.listening {
+  animation:
+    microphonePulse
+    1s infinite;
+}
+
+@keyframes microphonePulse {
+
+  0% {
+    box-shadow:
+      0 0 0
+      0 rgba(0, 157, 255, 0.8);
+  }
+
+  70% {
+    box-shadow:
+      0 0 0
+      25px rgba(0, 157, 255, 0);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0
+      0 rgba(0, 157, 255, 0);
+  }
+}
+
+.mic-icon {
+  font-size: 30px;
+}
+
+#voiceStatus {
+  color: #8ba0b5;
+  font-size: 14px;
+
+  text-align: center;
+}
+
+
+/* ============================= */
+/*          CONTROLS             */
+/* ============================= */
+
+.controls {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 25px;
+}
+
+.controls button {
+  background: #0d1720;
+
+  border:
+    1px solid #24384a;
+
+  border-radius: 20px;
+
+  color: #8ea4b8;
+
+  padding:
+    9px 16px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.controls button:hover {
+  border-color: #009dff;
+
+  color: white;
+}
+
+
+/* ============================= */
+/*          TAP HELP             */
+/* ============================= */
+
+.tap-help {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 18px;
+
+  margin-top: 25px;
+
+  font-size: 12px;
+
+  color: #506275;
+}
+
+
+/* ============================= */
+/*        MOBILE SUPPORT         */
+/* ============================= */
+
+@media (max-width: 600px) {
+
+  .robot-app {
+    padding: 18px;
+  }
+
+  .robot-face {
+    width: 95vw;
+    height: 55vh;
+
+    min-height: 330px;
+
+    border-radius: 30px;
+  }
+
+  .eyes-container {
+    gap: 35px;
+  }
+
+  .eye {
+    width: 115px;
+    height: 70px;
+  }
+
+  .controls {
+    display: none;
+  }
+
+}
